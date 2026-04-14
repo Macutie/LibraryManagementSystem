@@ -1,0 +1,403 @@
+/* ═══════════════════════════════════════════════════════
+   AddBookModal.css  —  Add New Book Modal
+   ═══════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Overlay ─────────────────────────────────────────── */
+.abm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 10, 40, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1.5rem;
+  animation: abm-fade-in 0.18s ease;
+}
+
+@keyframes abm-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Modal box ───────────────────────────────────────── */
+.abm-modal {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  width: 100%;
+  max-width: 680px;
+  font-family: 'Inter', sans-serif;
+  animation: abm-slide-up 0.22s cubic-bezier(0.34, 1.3, 0.64, 1);
+  overflow: hidden;
+}
+
+@keyframes abm-slide-up {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.abm-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.6rem 1.75rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.abm-title {
+  margin: 0 0 0.2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.abm-subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.abm-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.abm-close-btn:hover { color: #374151; background: #f3f4f6; }
+
+/* ── Body ────────────────────────────────────────────── */
+.abm-body { padding: 1.4rem 1.75rem 1.5rem; }
+
+.abm-columns {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 1.5rem;
+}
+
+/* ── Fields ──────────────────────────────────────────── */
+.abm-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.abm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.abm-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+.abm-input {
+  width: 100%;
+  padding: 0.58rem 0.85rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  color: #111827;
+  background: #fff;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+
+.abm-input:focus {
+  border-color: #6d28d9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
+}
+
+.abm-input::placeholder { color: #d1d5db; }
+
+/* Icon-padded input */
+.abm-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.abm-input-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.abm-input-icon-pad { padding-left: 2.4rem; }
+
+/* ISBN + Genre row */
+.abm-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Select */
+.abm-select-wrap {
+  position: relative;
+}
+
+.abm-select {
+  width: 100%;
+  padding: 0.58rem 2.2rem 0.58rem 0.85rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  color: #111827;
+  background: #fff;
+  outline: none;
+  appearance: none;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.abm-select:focus {
+  border-color: #6d28d9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
+}
+
+.abm-select-arrow {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Validation */
+.abm-field-err .abm-input,
+.abm-field-err .abm-select { border-color: #ef4444; }
+.abm-field-err .abm-input:focus,
+.abm-field-err .abm-select:focus { box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12); }
+
+.abm-err-msg {
+  font-size: 0.7rem;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+/* ── Right column — upload ────────────────────────────── */
+.abm-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.abm-drop-zone {
+  flex: 1;
+  border: 1.8px dashed #d1d5db;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.4rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  text-align: center;
+  min-height: 190px;
+  position: relative;
+  overflow: hidden;
+}
+
+.abm-drop-zone:hover,
+.abm-drop-zone:focus { border-color: #7c3aed; background: #faf8ff; outline: none; }
+.abm-drop-zone.dragging { border-color: #7c3aed; background: #f5f3ff; }
+
+.abm-drop-icon {
+  color: #a5b4fc;
+  margin-bottom: 0.2rem;
+}
+
+.abm-drop-main {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.abm-drop-or {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.abm-browse-link {
+  background: none;
+  border: none;
+  color: #6d28d9;
+  font-weight: 600;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  text-decoration: underline;
+  transition: opacity 0.15s;
+}
+
+.abm-browse-link:hover { opacity: 0.75; }
+
+.abm-drop-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.68rem;
+  color: #9ca3af;
+  line-height: 1.45;
+}
+
+.abm-cover-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+
+.abm-file-name {
+  font-size: 0.7rem;
+  color: #6b7280;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.abm-hidden-input { display: none; }
+
+/* ── Footer ──────────────────────────────────────────── */
+.abm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid #f3f4f6;
+  margin-top: 1.3rem;
+}
+
+.abm-btn-cancel {
+  background: none;
+  border: none;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.15s, background 0.15s;
+}
+
+.abm-btn-cancel:hover { color: #374151; background: #f9fafb; }
+
+.abm-btn-add {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  background: #160a42;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.abm-btn-add:hover { background: #3722a0; }
+.abm-btn-add:active { transform: scale(0.97); }
+
+.abm-btn-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+/* ── Auto-fill ISBN FAB ──────────────────────────────── */
+.abm-isbn-fab {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #160a42;
+  color: #fff;
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  box-shadow: 0 6px 20px rgba(22, 10, 66, 0.45);
+  z-index: 210;
+  animation: abm-fab-in 0.3s 0.1s both;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.abm-isbn-fab:hover { background: #2d1b69; transform: translateY(-2px); }
+
+@keyframes abm-fab-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.abm-isbn-fab-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #c4b5fd;
+}
+
+.abm-isbn-fab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.abm-isbn-fab-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.abm-isbn-fab-sub {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.5);
+}
